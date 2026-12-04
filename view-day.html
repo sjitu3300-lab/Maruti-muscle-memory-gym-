@@ -73,6 +73,12 @@
             background-color: #1a1a1a;
             border: 1px solid #333;
             flex-shrink: 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .ex-img-box:hover {
+            border-color: #d9381e;
+            transform: scale(1.03);
         }
         .ex-info {
             flex: 1;
@@ -95,6 +101,81 @@
         }
         .ex-info p {
             color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Image Click Modal Screen */
+        .image-modal-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.94);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            backdrop-filter: blur(6px);
+        }
+        .image-modal-screen.active {
+            display: flex;
+        }
+        .modal-card {
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-top: 4px solid #d9381e;
+            border-radius: 10px;
+            max-width: 680px;
+            width: 100%;
+            padding: 25px;
+            position: relative;
+            text-align: center;
+        }
+        .close-modal-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-modal-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        .modal-img-preview {
+            width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: #0a0a0a;
+            border: 1px solid #262626;
+            margin: 12px 0 18px 0;
+        }
+        .modal-label {
+            color: #d9381e;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .modal-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .modal-card p {
+            color: #bbb;
             font-size: 13px;
             line-height: 1.6;
         }
@@ -123,6 +204,17 @@
 
     <!-- Dynamic Exercise Container -->
     <div class="exercise-list" id="exerciseContainer"></div>
+
+    <!-- Image Click Screen Modal -->
+    <div class="image-modal-screen" id="imageModalScreen" onclick="closeImageScreen(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button type="button" class="close-modal-btn" onclick="closeImageScreen()">Close &times;</button>
+            <div class="modal-label" id="modalLabel"></div>
+            <h3 id="modalTitle"></h3>
+            <img id="modalImg" class="modal-img-preview" src="" alt="Exercise Preview">
+            <p id="modalDesc"></p>
+        </div>
+    </div>
 
     <script>
         const urlParams = new URLSearchParams(window.location.search);
@@ -189,10 +281,10 @@
         badgeEl.innerText = currentData.badge;
 
         let htmlContent = '';
-        currentData.exercises.forEach((ex) => {
+        currentData.exercises.forEach((ex, idx) => {
             htmlContent += `
                 <div class="exercise-detail-card">
-                    <div class="ex-img-box" style="background-image: url('${ex.img}');"></div>
+                    <div class="ex-img-box" style="background-image: url('${ex.img}');" onclick="openImageScreen(${idx})"></div>
                     <div class="ex-info">
                         <div class="ex-label">${ex.label}</div>
                         <h4>${ex.name} (${ex.sets})</h4>
@@ -202,6 +294,20 @@
             `;
         });
         container.innerHTML = htmlContent;
+
+        function openImageScreen(index) {
+            const ex = currentData.exercises[index];
+            if (!ex) return;
+            document.getElementById('modalLabel').innerText = ex.label;
+            document.getElementById('modalTitle').innerText = `${ex.name} (${ex.sets})`;
+            document.getElementById('modalImg').src = ex.img;
+            document.getElementById('modalDesc').innerText = ex.desc;
+            document.getElementById('imageModalScreen').classList.add('active');
+        }
+
+        function closeImageScreen() {
+            document.getElementById('imageModalScreen').classList.remove('active');
+        }
     </script>
 </body>
 </html>
