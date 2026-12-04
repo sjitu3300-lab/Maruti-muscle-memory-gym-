@@ -66,6 +66,7 @@
         .ex-clip-box {
             width: 150px;
             height: 150px;
+            aspect-ratio: 1 / 1;
             border-radius: 6px;
             background-color: #1a1a1a;
             border: 1px solid #333;
@@ -81,6 +82,7 @@
         .ex-clip-box video {
             width: 100%;
             height: 100%;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
             display: block;
         }
@@ -156,11 +158,14 @@
         }
         .modal-clip-preview {
             width: 100%;
-            max-height: 380px;
+            max-width: 360px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
             border-radius: 6px;
             background: #0a0a0a;
             border: 1px solid #262626;
-            margin: 12px 0 18px 0;
+            margin: 12px auto 18px auto;
+            display: block;
         }
         .modal-label {
             color: #d9381e;
@@ -191,7 +196,9 @@
             }
             .ex-clip-box {
                 width: 100%;
-                height: 200px;
+                max-width: 300px;
+                height: auto;
+                aspect-ratio: 1 / 1;
             }
         }
     </style>
@@ -232,7 +239,7 @@
                 title: "Day 1: Cardio, Cycling, Abs & Complete Chest Workout",
                 badge: "Day 01 Live Clip Guide",
                 exercises: [
-                    { label: "Warm-up 01", name: "Jumping Jacks", sets: "3 Sets x 1 Min", clip: "gemini-generated-video-f1b283f4.mp4", desc: "Seedhe khade ho kar haath aur pair kholte hue jump karein. Yeh exercise aapke heart rate ko tezi se badhati hai aur poore sharir mein blood circulation behtar karti hai." },
+                    { label: "Warm-up 01", name: "Jumping Jacks", sets: "3 Sets x 1 Min", clip: "clips/jumping-jacks.mp4", desc: "Seedhe khade ho kar haath aur pair kholte hue jump karein. Yeh exercise aapke heart rate ko tezi se badhati hai aur poore sharir mein blood circulation behtar karti hai." },
                     { label: "Cardio 02", name: "Stationary Cycling", sets: "5 - 10 Mins", clip: "clips/cycling.mp4", desc: "Cycle par comfortable baith kar lagataar pedaling karein. Isse lower body ki endurance sudhartee hai aur extra calories burn hoti hain bina joints par load dale." },
                     { label: "Core 03", name: "Basic Crunches (Abs)", sets: "3 Sets x 15 Reps", clip: "clips/crunches.mp4", desc: "Zameen par peeth ke bal let kar ghutne moodein aur upper body ko aage ki taraf squeeze karein. Yeh abs aur core muscles ko strong banati hai." },
                     { label: "Chest 04", name: "Bench Press", sets: "3 Sets x 15 Reps", clip: "clips/bench-press.mp4", desc: "Flat bench par let kar barbell ya dumbbells ko chest ke upar upar aur neeche control ke sath push karein. Yeh chest building ki main exercise hai." },
