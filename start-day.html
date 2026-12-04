@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Day Workout - Maruti Muscle Memory GYM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            padding: 40px 5%;
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .back-btn {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        h1 {
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: #fff;
+            text-align: center;
+        }
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .exercise-detail-card {
+            background: #141414;
+            border: 1px solid #222;
+            border-left: 4px solid #d9381e;
+            border-radius: 8px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .ex-clip-box {
+            width: 150px;
+            height: 150px;
+            border-radius: 6px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            overflow: hidden;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .ex-clip-box:hover {
+            border-color: #d9381e;
+            transform: scale(1.03);
+        }
+        .ex-clip-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .ex-info {
+            flex: 1;
+        }
+        .ex-label {
+            color: #d9381e;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .ex-info h4 {
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+        .ex-info p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Clip Click Modal Screen */
+        .clip-modal-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.94);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            backdrop-filter: blur(6px);
+        }
+        .clip-modal-screen.active {
+            display: flex;
+        }
+        .modal-card {
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-top: 4px solid #d9381e;
+            border-radius: 10px;
+            max-width: 680px;
+            width: 100%;
+            padding: 25px;
+            position: relative;
+            text-align: center;
+        }
+        .close-modal-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-modal-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        .modal-clip-preview {
+            width: 100%;
+            max-height: 380px;
+            border-radius: 6px;
+            background: #0a0a0a;
+            border: 1px solid #262626;
+            margin: 12px 0 18px 0;
+        }
+        .modal-label {
+            color: #d9381e;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .modal-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .modal-card p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 768px) {
+            .exercise-detail-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .ex-clip-box {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-nav">
+        <a href="beginner.html" class="back-btn">&larr; Back to Schedule</a>
+        <div id="pageBadge" style="font-size: 11px; color: #d9381e; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Start Workout Guide</div>
+    </div>
+
+    <h1 id="pageTitle">Workout Session</h1>
+
+    <!-- Dynamic Exercise Clip Container -->
+    <div class="exercise-list" id="exerciseContainer"></div>
+
+    <!-- Clip Click Screen Modal -->
+    <div class="clip-modal-screen" id="clipModalScreen" onclick="closeClipScreen()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button type="button" class="close-modal-btn" onclick="closeClipScreen()">Close &times;</button>
+            <div class="modal-label" id="modalLabel"></div>
+            <h3 id="modalTitle"></h3>
+            <video id="modalVideo" class="modal-clip-preview" controls autoplay loop muted playsinline></video>
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const day = urlParams.get('day') || '1';
+
+        const container = document.getElementById('exerciseContainer');
+        const titleEl = document.getElementById('pageTitle');
+        const badgeEl = document.getElementById('pageBadge');
+
+        const startWorkoutData = {
+            '1': {
+                title: "Day 1: Cardio, Cycling, Abs & Complete Chest Workout",
+                badge: "Day 01 Live Clip Guide",
+                exercises: [
+                    { label: "Warm-up 01", name: "Jumping Jacks", sets: "3 Sets x 1 Min", clip: "clips/jumping-jacks.mp4", desc: "Seedhe khade ho kar haath aur pair kholte hue jump karein. Yeh exercise aapke heart rate ko tezi se badhati hai aur poore sharir mein blood circulation behtar karti hai." },
+                    { label: "Cardio 02", name: "Stationary Cycling", sets: "5 - 10 Mins", clip: "clips/cycling.mp4", desc: "Cycle par comfortable baith kar lagataar pedaling karein. Isse lower body ki endurance sudhartee hai aur extra calories burn hoti hain bina joints par load dale." },
+                    { label: "Core 03", name: "Basic Crunches (Abs)", sets: "3 Sets x 15 Reps", clip: "clips/crunches.mp4", desc: "Zameen par peeth ke bal let kar ghutne moodein aur upper body ko aage ki taraf squeeze karein. Yeh abs aur core muscles ko strong banati hai." },
+                    { label: "Chest 04", name: "Bench Press", sets: "3 Sets x 15 Reps", clip: "clips/bench-press.mp4", desc: "Flat bench par let kar barbell ya dumbbells ko chest ke upar upar aur neeche control ke sath push karein. Yeh chest building ki main exercise hai." },
+                    { label: "Chest 05", name: "Incline Bench Press", sets: "3 Sets x 15 Reps", clip: "clips/incline-bench-press.mp4", desc: "Bench ko 30-45 degree angle par set karein aur weight ko upper chest ki taraf press karein. Isse upper chest ka hissa achhi tarah develop hota hai." },
+                    { label: "Chest 06", name: "Dumbbell Press", sets: "3 Sets x 15 Reps", clip: "clips/dumbbell-press.mp4", desc: "Flat bench par dono haatho mein dumbbells pakad kar upar ki taraf press karein. Isse muscles ko deeper stretch aur behtar balance milta hai." },
+                    { label: "Chest 07", name: "Incline Dumbbell Press", sets: "3 Sets x 15 Reps", clip: "clips/incline-dumbbell-press.mp4", desc: "Incline bench par dumbbells ke sath perform karein. Yeh dono haatho ki strength equal rakhti hai aur muscle symmetry banati hai." },
+                    { label: "Chest 08", name: "Close Grip Dumbbell Press on Flat Bench", sets: "3 Sets x 15 Reps", clip: "clips/close-grip-dumbbell-press.mp4", desc: "Dumbbells ko aapas mein touch karte hue pakrein aur chest ke beech ke hisse par zor dete hue press karein. Yeh inner chest aur triceps target karti hai." },
+                    { label: "Chest 09", name: "Pec Fly / Butterfly", sets: "3 Sets x 15 Reps", clip: "clips/pec-fly.mp4", desc: "Machine ya dumbbells par haatho ko gol ghumate hue aage laayein aur chest ki muscles ko squeeze karein. Yeh chest finishing ke liye best hai." }
+                ]
+            },
+            '2': {
+                title: "Day 2: Jumping Jacks, Cycling, Abs, Back & Squats",
+                badge: "Day 02 Live Clip Guide",
+                exercises: [
+                    { label: "Exercise 01", name: "Jumping Jacks", sets: "3 Sets x 1 Min", clip: "clips/jumping-jacks.mp4", desc: "Poore sharir ko active karne aur body temperature badhane ke liye jumping jacks karein." },
+                    { label: "Exercise 02", name: "Stationary Cycling", sets: "5 - 10 Mins", clip: "clips/cycling.mp4", desc: "Lower body ki stamina aur leg endurance badhane ke liye stationary bike par cycling karein." },
+                    { label: "Exercise 03", name: "Abs Workout (Crunches)", sets: "3 Sets x 15 Reps", clip: "clips/crunches.mp4", desc: "Core ko tone karne aur pet ki charbi kam karne ke liye crunches perform karein." },
+                    { label: "Exercise 04", name: "Back Workout", sets: "3 Sets x 15 Reps", clip: "clips/back-workout.mp4", desc: "Peeth ki muscles ko mazboot banane aur posture sudharne ke liye back exercise karein." },
+                    { label: "Exercise 05", name: "Normal Squats & Calves", sets: "3 Sets x 15 Reps", clip: "clips/squats-calves.mp4", desc: "Khadde ho kar peeche chair ki tarah baithte hue uthein (Squats), aur panjon par khade ho kar calves train karein." }
+                ]
+            },
+            '3': {
+                title: "Day 3: Cycling, Jumping Jacks, Abs & Shoulder",
+                badge: "Day 03 Live Clip Guide",
+                exercises: [
+                    { label: "Exercise 01", name: "Stationary Cycling", sets: "5 - 10 Mins", clip: "clips/cycling.mp4", desc: "Legs ki muscles ko warm-up karne ke liye cycling se workout ki shuruat karein." },
+                    { label: "Exercise 02", name: "Jumping Jacks", sets: "3 Sets x 1 Min", clip: "clips/jumping-jacks.mp4", desc: "Fat loss process ko fast karne aur body mein energy lane ke liye jumping jacks karein." },
+                    { label: "Exercise 03", name: "Abs Workout", sets: "3 Sets x 15 Reps", clip: "clips/crunches.mp4", desc: "Pet ke core area ko strong aur tight banane ke liye abs routine follow karein." },
+                    { label: "Exercise 04", name: "Shoulder Workout", sets: "3 Sets x 15 Reps", clip: "clips/shoulder-workout.mp4", desc: "Dumbbells ko kandho ke upar uthate hue shoulders ki breadth aur shape ko develop karein." }
+                ]
+            },
+            '4': {
+                title: "Day 4: Cycling, Jumping Jacks, Abs, Biceps, Triceps, Forearm & Squats",
+                badge: "Day 04 Live Clip Guide",
+                exercises: [
+                    { label: "Exercise 01", name: "Stationary Cycling", sets: "5 - 10 Mins", clip: "clips/cycling.mp4", desc: "Poori body mein blood flow badhane ke liye cycling karein." },
+                    { label: "Exercise 02", name: "Jumping Jacks", sets: "3 Sets x 1 Min", clip: "clips/jumping-jacks.mp4", desc: "Metabolism ko high level par le jane ke liye jumping jacks karein." },
+                    { label: "Exercise 03", name: "Abs Workout", sets: "3 Sets x 15 Reps", clip: "clips/crunches.mp4", desc: "Core stability aur flat stomach ke liye abs exercise perform karein." },
+                    { label: "Exercise 04", name: "Biceps Curl", sets: "3 Sets x 15 Reps", clip: "clips/biceps-curl.mp4", desc: "Haatho mein weight pakad kar upar ki taraf bend karein taaki biceps muscle build ho." },
+                    { label: "Exercise 05", name: "Triceps Extension", sets: "3 Sets x 15 Reps", clip: "clips/triceps-extension.mp4", desc: "Arms ke pichle hisse (triceps) ko mazboot aur toned banane ke liye yeh exercise karein." },
+                    { label: "Exercise 06", name: "Forearm Workout", sets: "3 Sets x 15 Reps", clip: "clips/forearm-workout.mp4", desc: "Grip strength badhane ke liye forearm ki exercises perform karein." },
+                    { label: "Exercise 07", name: "Normal Squats & Calves", sets: "3 Sets x 15 Reps", clip: "clips/squats-calves.mp4", desc: "Lower body ko poori strength dete hue normal squats aur calves ke sath hafte ka workout khtm karein." }
+                ]
+            }
+        };
+
+        const currentData = startWorkoutData[day] || startWorkoutData['1'];
+        titleEl.innerText = currentData.title;
+        badgeEl.innerText = currentData.badge;
+
+        let htmlContent = '';
+        currentData.exercises.forEach((ex, idx) => {
+            htmlContent += `
+                <div class="exercise-detail-card">
+                    <div class="ex-clip-box" onclick="openClipScreen(${idx})">
+                        <video src="${ex.clip}" autoplay loop muted playsinline></video>
+                    </div>
+                    <div class="ex-info">
+                        <div class="ex-label">${ex.label}</div>
+                        <h4>${ex.name} (${ex.sets})</h4>
+                        <p>${ex.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = htmlContent;
+
+        function openClipScreen(index) {
+            const ex = currentData.exercises[index];
+            if (!ex) return;
+            document.getElementById('modalLabel').innerText = ex.label;
+            document.getElementById('modalTitle').innerText = `${ex.name} (${ex.sets})`;
+            const modalVid = document.getElementById('modalVideo');
+            modalVid.src = ex.clip;
+            modalVid.play();
+            document.getElementById('modalDesc').innerText = ex.desc;
+            document.getElementById('clipModalScreen').classList.add('active');
+        }
+
+        function closeClipScreen() {
+            const modalVid = document.getElementById('modalVideo');
+            modalVid.pause();
+            document.getElementById('clipModalScreen').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
