@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Workout - Maruti Muscle Memory GYM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            padding: 40px 5%;
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .back-btn {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        h1 {
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: #fff;
+            text-align: center;
+        }
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .exercise-detail-card {
+            background: #141414;
+            border: 1px solid #222;
+            border-left: 4px solid #d9381e;
+            border-radius: 8px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .ex-media-box {
+            width: 150px;
+            height: 150px;
+            aspect-ratio: 1 / 1;
+            border-radius: 6px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            overflow: hidden;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .ex-media-box:hover {
+            border-color: #d9381e;
+            transform: scale(1.03);
+        }
+        .ex-media-box video {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+        .ex-info {
+            flex: 1;
+        }
+        .ex-label {
+            color: #d9381e;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .ex-info h4 {
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+        .ex-info p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Modal Preview Screen */
+        .media-modal-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.94);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            backdrop-filter: blur(6px);
+        }
+        .media-modal-screen.active {
+            display: flex;
+        }
+        .modal-card {
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-top: 4px solid #d9381e;
+            border-radius: 10px;
+            max-width: 680px;
+            width: 100%;
+            padding: 25px;
+            position: relative;
+            text-align: center;
+        }
+        .close-modal-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-modal-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        .modal-img-preview {
+            width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: #0a0a0a;
+            border: 1px solid #262626;
+            margin: 12px 0 18px 0;
+        }
+        .modal-clip-preview {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #0a0a0a;
+            border: 1px solid #262626;
+            margin: 12px auto 18px auto;
+        }
+        .modal-label {
+            color: #d9381e;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .modal-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .modal-card p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 768px) {
+            .exercise-detail-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .ex-media-box {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                aspect-ratio: 1 / 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-nav">
+        <a href="advanced.html" class="back-btn">&larr; Back to Advanced</a>
+        <div id="pageBadge" style="font-size: 11px; color: #d9381e; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Advanced Guide</div>
+    </div>
+
+    <h1 id="pageTitle">Advanced Workout Details</h1>
+
+    <!-- Dynamic Exercise Container -->
+    <div class="exercise-list" id="exerciseContainer"></div>
+
+    <!-- Modal Preview Screen -->
+    <div class="media-modal-screen" id="mediaModalScreen" onclick="closeMediaScreen()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button type="button" class="close-modal-btn" onclick="closeMediaScreen()">Close &times;</button>
+            <div class="modal-label" id="modalLabel"></div>
+            <h3 id="modalTitle"></h3>
+            <img id="modalImg" class="modal-img-preview" src="" alt="Exercise Preview" style="display: none;">
+            <video id="modalVideo" class="modal-clip-preview" controls autoplay loop muted playsinline style="display: none;"></video>
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const day = urlParams.get('day') || '1';
+        const modeParam = urlParams.get('mode');
+        const isStartPage = modeParam === 'start' || window.location.pathname.includes('advanced-start');
+
+        const container = document.getElementById('exerciseContainer');
+        const titleEl = document.getElementById('pageTitle');
+        const badgeEl = document.getElementById('pageBadge');
+
+        const advancedData = {
+            '1': {
+                title: "Day 1: Heavy Chest & Anterior Delts",
+                badge: "Advanced Day 01",
+                exercises: [
+                    { label: "Chest 01", name: "Heavy Barbell Bench Press", sets: "5 Sets x 8, 6, 6, 4, 12 Reps", img: "https://i.ibb.co/W4pDdDk6/Bench-Press.jpg?v=1666044002", clip: "clips/adv-bench-press.mp4", desc: "Heavy weight ke sath chest ke upar barbell ko control mein push aur neeche laayein. Yeh chest density aur strength ke liye mukhya exercise hai." },
+                    { label: "Chest 02", name: "Incline Dumbbell Press", sets: "4 Sets x 10 Reps", img: "https://i.ibb.co/Y45xTqFN/Whats-App-Image-2026-12-04-at-7-46-09-PM-1.jpg?fit=2560%2C1707&ssl=1", desc: "Incline bench par dumbbells se upper chest ko heavy load ke sath press karein taaki upper chest ka fullness aaye." },
+                    { label: "Chest 03", name: "Pec Fly / Cable Flyes", sets: "4 Sets x 12-15 Reps", img: "https://i.ytimg.com/vi/4t5ZgT13U0Q/maxresdefault.jpg", desc: "Chest muscles ko stretch aur squeeze karte hue inner aur outer chest fibers ko isolate karein." },
+                    { label: "Shoulder 04", name: "Front Delts / Overhead Press", sets: "4 Sets x 10 Reps", img: "https://images.unsplash.com/photo-1532029837206-abbe2b7675e3?auto=format&fit=crop&q=80&w=800", desc: "Anterior deltoids ko strong aur defined banane ke liye clean form mein overhead press lagayein." }
+                ]
+            },
+            '2': {
+                title: "Day 2: Max Effort Back & Rear Delts",
+                badge: "Advanced Day 02",
+                exercises: [
+                    { label: "Back 01", name: "Barbell Rows / Lat Pulldown", sets: "5 Sets x 5 to 10 Reps", img: "https://images.unsplash.com/photo-1603287681836-b174ce5074c2?auto=format&fit=crop&q=80&w=800", desc: "Peeth seedhi rakh kar heavy rows aur lat pulldown ke sath back thickness aur width build karein." },
+                    { label: "Back 02", name: "Seated Cable / T-Bar Row", sets: "4 Sets x 10 Reps", img: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=800", desc: "Shoulder blades ko aapas mein squeeze karte hue mid-back aur traps ko train karein." },
+                    { label: "Rear Delt 03", name: "Rear Delt Fly / Face Pulls", sets: "4 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=800", desc: "Kandho ke pichle hisse (rear delts) ko develop karne aur posture strong rakhne ke liye perform karein." }
+                ]
+            },
+            '3': {
+                title: "Day 3: Quad & Calf Destruction",
+                badge: "Advanced Day 03",
+                exercises: [
+                    { label: "Leg 01", name: "Heavy Barbell Squats", sets: "5 Sets x 10, 8, 8, 6, 15 Reps", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=800", desc: "Deep squats ke sath quads, hamstrings aur glutes ki maximum strength aur leg mass develop karein." },
+                    { label: "Leg 02", name: "Squat Variations / Lunges", sets: "4 Sets x 12 Reps", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=800", desc: "Thighs ke shape aur lower body endurance ko badhane ke liye controlled reps lagayein." },
+                    { label: "Calf 03", name: "Standing / Seated Calf Raises", sets: "5 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=800", desc: "Panjon par full stretch aur top squeeze ke sath calves ko mazboot aur toned banayein." }
+                ]
+            },
+            '4': {
+                title: "Day 4: Shoulder & Trap Specialization",
+                badge: "Advanced Day 04",
+                exercises: [
+                    { label: "Shoulder 01", name: "Seated Dumbbell Shoulder Press", sets: "4 Sets x 10-12 Reps", img: "https://images.unsplash.com/photo-1532029837206-abbe2b7675e3?auto=format&fit=crop&q=80&w=800", desc: "Kandho se upar dumbbells press karke 3D shoulder mass aur pressing power badhayein." },
+                    { label: "Shoulder 02", name: "Dumbbell Lateral Raises", sets: "4 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1532029837206-abbe2b7675e3?auto=format&fit=crop&q=80&w=800", desc: "Side delts ko broad banane ke liye haatho ko kandhe ki unchai tak uthayein." },
+                    { label: "Trap 03", name: "Barbell / Dumbbell Shrugs", sets: "4 Sets x 12-15 Reps", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800", desc: "Kandho ko upar ki taraf squeeze karte hue upper traps ko thick aur strong banayein." }
+                ]
+            },
+            '5': {
+                title: "Day 5: Hamstrings, Glutes & Arms",
+                badge: "Advanced Day 05",
+                exercises: [
+                    { label: "Leg 01", name: "Romanian Deadlifts / Leg Curls", sets: "4 Sets x 10-12 Reps", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=800", desc: "Hamstrings aur glutes ko stretch aur strong banane ke liye clean movement ke sath perform karein." },
+                    { label: "Bicep 02", name: "Barbell / Dumbbell Bicep Curl", sets: "4 Sets x 10-12 Reps", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800", desc: "Biceps peak aur arm size badhane ke liye kohni ko fix rakh kar curl karein." },
+                    { label: "Tricep 03", name: "Tricep Pushdown / Skull Crushers", sets: "4 Sets x 12 Reps", img: "https://images.unsplash.com/photo-1532029837206-abbe2b7675e3?auto=format&fit=crop&q=80&w=800", desc: "Triceps ke teeno heads ko train karke arms ko full aur sharp shape dein." }
+                ]
+            },
+            '6': {
+                title: "Day 6: Pro Conditioning & Weak Point Training",
+                badge: "Advanced Day 06",
+                exercises: [
+                    { label: "Conditioning 01", name: "Circuit Conditioning & Core", sets: "4 Rounds • 45 Mins", img: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80&w=800", desc: "Stamina, heart rate conditioning aur core stability ke liye high-focus circuit perform karein." },
+                    { label: "Weak Point 02", name: "Targeted Weak Muscle Focus", sets: "4 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&q=80&w=800", desc: "Jo muscle group thoda peeche lag raha ho (calves, side delts ya forearms), uspar extra sets lagayein." }
+                ]
+            }
+        };
+
+        const currentData = advancedData[day] || advancedData['1'];
+        titleEl.innerText = currentData.title;
+        badgeEl.innerText = isStartPage ? `${currentData.badge} • Start Clip Mode` : `${currentData.badge} • View Guide`;
+
+        let htmlContent = '';
+        currentData.exercises.forEach((ex, idx) => {
+            const mediaHtml = isStartPage
+                ? `<div class="ex-media-box" onclick="openMediaScreen(${idx})"><video src="${ex.clip}" autoplay loop muted playsinline></video></div>`
+                : `<div class="ex-media-box" style="background-image: url('${ex.img}');" onclick="openMediaScreen(${idx})"></div>`;
+
+            htmlContent += `
+                <div class="exercise-detail-card">
+                    ${mediaHtml}
+                    <div class="ex-info">
+                        <div class="ex-label">${ex.label}</div>
+                        <h4>${ex.name} (${ex.sets})</h4>
+                        <p>${ex.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = htmlContent;
+
+        function openMediaScreen(index) {
+            const ex = currentData.exercises[index];
+            if (!ex) return;
+            document.getElementById('modalLabel').innerText = ex.label;
+            document.getElementById('modalTitle').innerText = `${ex.name} (${ex.sets})`;
+            document.getElementById('modalDesc').innerText = ex.desc;
+
+            const modalImg = document.getElementById('modalImg');
+            const modalVid = document.getElementById('modalVideo');
+
+            if (isStartPage) {
+                modalImg.style.display = 'none';
+                modalVid.style.display = 'block';
+                modalVid.src = ex.clip;
+                modalVid.play();
+            } else {
+                modalVid.pause();
+                modalVid.style.display = 'none';
+                modalImg.style.display = 'block';
+                modalImg.src = ex.img;
+            }
+
+            document.getElementById('mediaModalScreen').classList.add('active');
+        }
+
+        function closeMediaScreen() {
+            const modalVid = document.getElementById('modalVideo');
+            modalVid.pause();
+            document.getElementById('mediaModalScreen').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
