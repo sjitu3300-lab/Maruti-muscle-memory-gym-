@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Start Workout - Maruti Muscle Memory GYM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            padding: 40px 5%;
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .back-btn {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        h1 {
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: #fff;
+            text-align: center;
+        }
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .exercise-detail-card {
+            background: #141414;
+            border: 1px solid #222;
+            border-left: 4px solid #d9381e;
+            border-radius: 8px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .ex-clip-box {
+            width: 150px;
+            height: 150px;
+            aspect-ratio: 1 / 1;
+            border-radius: 6px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            overflow: hidden;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .ex-clip-box:hover {
+            border-color: #d9381e;
+            transform: scale(1.03);
+        }
+        .ex-clip-box video {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+        .ex-info {
+            flex: 1;
+        }
+        .ex-label {
+            color: #d9381e;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .ex-info h4 {
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+        .ex-info p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Clip Click Modal Screen */
+        .clip-modal-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.94);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            backdrop-filter: blur(6px);
+        }
+        .clip-modal-screen.active {
+            display: flex;
+        }
+        .modal-card {
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-top: 4px solid #d9381e;
+            border-radius: 10px;
+            max-width: 680px;
+            width: 100%;
+            padding: 25px;
+            position: relative;
+            text-align: center;
+        }
+        .close-modal-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-modal-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        .modal-clip-preview {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #0a0a0a;
+            border: 1px solid #262626;
+            margin: 12px auto 18px auto;
+            display: block;
+        }
+        .modal-label {
+            color: #d9381e;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .modal-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .modal-card p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 768px) {
+            .exercise-detail-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .ex-clip-box {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                aspect-ratio: 1 / 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-nav">
+        <a href="advanced.html" class="back-btn">&larr; Back to Advanced</a>
+        <div id="pageBadge" style="font-size: 11px; color: #d9381e; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Advanced Start Guide</div>
+    </div>
+
+    <h1 id="pageTitle">Advanced Workout Session</h1>
+
+    <!-- Dynamic Exercise Clip Container -->
+    <div class="exercise-list" id="exerciseContainer"></div>
+
+    <!-- Clip Click Screen Modal -->
+    <div class="clip-modal-screen" id="clipModalScreen" onclick="closeClipScreen()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button type="button" class="close-modal-btn" onclick="closeClipScreen()">Close &times;</button>
+            <div class="modal-label" id="modalLabel"></div>
+            <h3 id="modalTitle"></h3>
+            <video id="modalVideo" class="modal-clip-preview" controls autoplay loop muted playsinline></video>
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const day = urlParams.get('day') || '1';
+
+        const container = document.getElementById('exerciseContainer');
+        const titleEl = document.getElementById('pageTitle');
+        const badgeEl = document.getElementById('pageBadge');
+
+        const advancedStartData = {
+            '1': {
+                title: "Day 1: Heavy Chest & Anterior Delts",
+                badge: "Advanced Day 01 Live Clip",
+                exercises: [
+                    { label: "Chest 01", name: "Heavy Barbell Bench Press", sets: "5 Sets x 8, 6, 6, 4, 12 Reps", clip: "clips/adv-bench-press.mp4", desc: "Heavy weight ke sath chest ke upar barbell ko control mein push aur neeche laayein. Yeh chest density aur strength ke liye mukhya exercise hai." },
+                    { label: "Chest 02", name: "Incline Dumbbell Press", sets: "4 Sets x 10 Reps", clip: "clips/adv-incline-dumbbell-press.mp4", desc: "Incline bench par dumbbells se upper chest ko heavy load ke sath press karein taaki upper chest ka fullness aaye." },
+                    { label: "Chest 03", name: "Pec Fly / Cable Flyes", sets: "4 Sets x 12-15 Reps", clip: "clips/adv-pec-fly.mp4", desc: "Chest muscles ko stretch aur squeeze karte hue inner aur outer chest fibers ko isolate karein." },
+                    { label: "Shoulder 04", name: "Front Delts / Overhead Press", sets: "4 Sets x 10 Reps", clip: "clips/adv-front-delts.mp4", desc: "Anterior deltoids ko strong aur defined banane ke liye clean form mein overhead press lagayein." }
+                ]
+            },
+            '2': {
+                title: "Day 2: Max Effort Back & Rear Delts",
+                badge: "Advanced Day 02 Live Clip",
+                exercises: [
+                    { label: "Back 01", name: "Barbell Rows / Lat Pulldown", sets: "5 Sets x 5 to 10 Reps", clip: "clips/adv-back-rows.mp4", desc: "Peeth seedhi rakh kar heavy rows aur lat pulldown ke sath back thickness aur width build karein." },
+                    { label: "Back 02", name: "Seated Cable / T-Bar Row", sets: "4 Sets x 10 Reps", clip: "clips/adv-seated-row.mp4", desc: "Shoulder blades ko aapas mein squeeze karte hue mid-back aur traps ko train karein." },
+                    { label: "Rear Delt 03", name: "Rear Delt Fly / Face Pulls", sets: "4 Sets x 15 Reps", clip: "clips/adv-rear-delts.mp4", desc: "Kandho ke pichle hisse (rear delts) ko develop karne aur posture strong rakhne ke liye perform karein." }
+                ]
+            },
+            '3': {
+                title: "Day 3: Quad & Calf Destruction",
+                badge: "Advanced Day 03 Live Clip",
+                exercises: [
+                    { label: "Leg 01", name: "Heavy Barbell Squats", sets: "5 Sets x 10, 8, 8, 6, 15 Reps", clip: "clips/adv-squats.mp4", desc: "Deep squats ke sath quads, hamstrings aur glutes ki maximum strength aur leg mass develop karein." },
+                    { label: "Leg 02", name: "Squat Variations / Lunges", sets: "4 Sets x 12 Reps", clip: "clips/adv-lunges.mp4", desc: "Thighs ke shape aur lower body endurance ko badhane ke liye controlled reps lagayein." },
+                    { label: "Calf 03", name: "Standing / Seated Calf Raises", sets: "5 Sets x 15 Reps", clip: "clips/adv-calf-raises.mp4", desc: "Panjon par full stretch aur top squeeze ke sath calves ko mazboot aur toned banayein." }
+                ]
+            },
+            '4': {
+                title: "Day 4: Shoulder & Trap Specialization",
+                badge: "Advanced Day 04 Live Clip",
+                exercises: [
+                    { label: "Shoulder 01", name: "Seated Dumbbell Shoulder Press", sets: "4 Sets x 10-12 Reps", clip: "clips/adv-shoulder-press.mp4", desc: "Kandho se upar dumbbells press karke 3D shoulder mass aur pressing power badhayein." },
+                    { label: "Shoulder 02", name: "Dumbbell Lateral Raises", sets: "4 Sets x 15 Reps", clip: "clips/adv-lateral-raises.mp4", desc: "Side delts ko broad banane ke liye haatho ko kandhe ki unchai tak uthayein." },
+                    { label: "Trap 03", name: "Barbell / Dumbbell Shrugs", sets: "4 Sets x 12-15 Reps", clip: "clips/adv-shrugs.mp4", desc: "Kandho ko upar ki taraf squeeze karte hue upper traps ko thick aur strong banayein." }
+                ]
+            },
+            '5': {
+                title: "Day 5: Hamstrings, Glutes & Arms",
+                badge: "Advanced Day 05 Live Clip",
+                exercises: [
+                    { label: "Leg 01", name: "Romanian Deadlifts / Leg Curls", sets: "4 Sets x 10-12 Reps", clip: "clips/adv-hamstrings.mp4", desc: "Hamstrings aur glutes ko stretch aur strong banane ke liye clean movement ke sath perform karein." },
+                    { label: "Bicep 02", name: "Barbell / Dumbbell Bicep Curl", sets: "4 Sets x 10-12 Reps", clip: "clips/adv-bicep-curl.mp4", desc: "Biceps peak aur arm size badhane ke liye kohni ko fix rakh kar curl karein." },
+                    { label: "Tricep 03", name: "Tricep Pushdown / Skull Crushers", sets: "4 Sets x 12 Reps", clip: "clips/adv-tricep-extension.mp4", desc: "Triceps ke teeno heads ko train karke arms ko full aur sharp shape dein." }
+                ]
+            },
+            '6': {
+                title: "Day 6: Pro Conditioning & Weak Point Training",
+                badge: "Advanced Day 06 Live Clip",
+                exercises: [
+                    { label: "Conditioning 01", name: "Circuit Conditioning & Core", sets: "4 Rounds • 45 Mins", clip: "clips/adv-conditioning.mp4", desc: "Stamina, heart rate conditioning aur core stability ke liye high-focus circuit perform karein." },
+                    { label: "Weak Point 02", name: "Targeted Weak Muscle Focus", sets: "4 Sets x 15 Reps", clip: "clips/adv-weak-point.mp4", desc: "Jo muscle group thoda peeche lag raha ho (calves, side delts ya forearms), uspar extra sets lagayein." }
+                ]
+            }
+        };
+
+        const currentData = advancedStartData[day] || advancedStartData['1'];
+        titleEl.innerText = currentData.title;
+        badgeEl.innerText = currentData.badge;
+
+        let htmlContent = '';
+        currentData.exercises.forEach((ex, idx) => {
+            htmlContent += `
+                <div class="exercise-detail-card">
+                    <div class="ex-clip-box" onclick="openClipScreen(${idx})">
+                        <video src="${ex.clip}" autoplay loop muted playsinline></video>
+                    </div>
+                    <div class="ex-info">
+                        <div class="ex-label">${ex.label}</div>
+                        <h4>${ex.name} (${ex.sets})</h4>
+                        <p>${ex.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = htmlContent;
+
+        function openClipScreen(index) {
+            const ex = currentData.exercises[index];
+            if (!ex) return;
+            document.getElementById('modalLabel').innerText = ex.label;
+            document.getElementById('modalTitle').innerText = `${ex.name} (${ex.sets})`;
+            const modalVid = document.getElementById('modalVideo');
+            modalVid.src = ex.clip;
+            modalVid.play();
+            document.getElementById('modalDesc').innerText = ex.desc;
+            document.getElementById('clipModalScreen').classList.add('active');
+        }
+
+        function closeClipScreen() {
+            const modalVid = document.getElementById('modalVideo');
+            modalVid.pause();
+            document.getElementById('clipModalScreen').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
