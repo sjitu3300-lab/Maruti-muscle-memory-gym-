@@ -90,6 +90,7 @@
         .day-block {
             background: #141414;
             border: 1px solid #222;
+            border-left: 4px solid #d9381e;
             border-radius: 8px;
             margin-bottom: 40px;
             overflow: hidden;
@@ -131,7 +132,7 @@
             color: #aaa;
             font-size: 13px;
             line-height: 1.6;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .exercise-meta {
             display: flex;
@@ -141,6 +142,7 @@
             padding: 15px;
             border-radius: 4px;
             border-left: 3px solid #d9381e;
+            margin-bottom: 22px;
         }
         .meta-item strong {
             color: #fff;
@@ -151,6 +153,48 @@
         .meta-item span {
             color: #888;
             font-size: 12px;
+        }
+        .action-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .view-day-btn {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #ffffff;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .view-day-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        .start-day-btn {
+            background-color: #d9381e;
+            border: 1px solid #d9381e;
+            color: #ffffff;
+            padding: 10px 22px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: 0.3s;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .start-day-btn:hover {
+            background-color: #b52d16;
+            border-color: #b52d16;
         }
         @media(max-width: 900px) {
             .day-block {
@@ -178,11 +222,11 @@
     </section>
 
     <div class="schedule-content schedule-container">
-        <!-- Monday -->
+        <!-- Day 1 -->
         <div class="day-block">
             <div class="day-img" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=800');"></div>
             <div class="day-content">
-                <span class="day-badge">Monday • Day 1</span>
+                <div class="day-badge">Day 1</div>
                 <h3>Heavy Chest & Anterior Delts</h3>
                 <p><strong>Kaise Karein:</strong> Barbell Bench Press (Heavy), Weighted Dips aur Cable Flyes. Failure tak sets perform karein with drop sets.</p>
                 <p><strong>Body Changing Benefits:</strong> Chest density aur outer sweep maximize hoti hai, upper body mass extreme level par grow karta hai.</p>
@@ -190,14 +234,18 @@
                     <div class="meta-item"><strong>Sets & Reps</strong><span>5 Sets × 8, 6, 6, 4, 12 Reps</span></div>
                     <div class="meta-item"><strong>Rest Time</strong><span>2 Minutes</span></div>
                 </div>
+                <div class="action-btns">
+                    <a href="advanced-view.html?day=1" class="view-day-btn">View Day</a>
+                    <button type="button" class="start-day-btn" onclick="startWorkout('Day 1 - Heavy Chest & Anterior Delts')">Start Workout</button>
+                </div>
             </div>
         </div>
 
-        <!-- Tuesday -->
+        <!-- Day 2 -->
         <div class="day-block">
             <div class="day-img" style="background-image: url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=800');"></div>
             <div class="day-content">
-                <span class="day-badge">Tuesday • Day 2</span>
+                <div class="day-badge">Day 2</div>
                 <h3>Max Effort Back & Rear Delts</h3>
                 <p><strong>Kaise Karein:</strong> Deadlifts, Weighted Pull-ups aur Pendlay Rows. Form strict rakhte hue heavy weights lift karein.</p>
                 <p><strong>Body Changing Benefits:</strong> Complete back thickness, lat spread aur spinal erector development milti hai.</p>
@@ -205,14 +253,18 @@
                     <div class="meta-item"><strong>Sets & Reps</strong><span>5 Sets × 5 to 10 Reps</span></div>
                     <div class="meta-item"><strong>Rest Time</strong><span>2 Minutes</span></div>
                 </div>
+                <div class="action-btns">
+                    <a href="advanced-view.html?day=2" class="view-day-btn">View Day</a>
+                    <button type="button" class="start-day-btn" onclick="startWorkout('Day 2 - Max Effort Back & Rear Delts')">Start Workout</button>
+                </div>
             </div>
         </div>
 
-        <!-- Wednesday -->
+        <!-- Day 3 -->
         <div class="day-block">
             <div class="day-img" style="background-image: url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=800');"></div>
             <div class="day-content">
-                <span class="day-badge">Wednesday • Day 3</span>
+                <div class="day-badge">Day 3</div>
                 <h3>Quad & Calf Destruction</h3>
                 <p><strong>Kaise Karein:</strong> Heavy Barbell Squats, Hack Squats aur Leg Extensions with drop-sets.</p>
                 <p><strong>Body Changing Benefits:</strong> Leg mass, teardrop quadriceps aur overall lower body power surge hoti hai.</p>
@@ -220,14 +272,18 @@
                     <div class="meta-item"><strong>Sets & Reps</strong><span>5 Sets × 10, 8, 8, 6, 15 Reps</span></div>
                     <div class="meta-item"><strong>Rest Time</strong><span>90 Seconds</span></div>
                 </div>
+                <div class="action-btns">
+                    <a href="advanced-view.html?day=3" class="view-day-btn">View Day</a>
+                    <button type="button" class="start-day-btn" onclick="startWorkout('Day 3 - Quad & Calf Destruction')">Start Workout</button>
+                </div>
             </div>
         </div>
 
-        <!-- Thursday -->
+        <!-- Day 4 -->
         <div class="day-block">
             <div class="day-img" style="background-image: url('https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=800');"></div>
             <div class="day-content">
-                <span class="day-badge">Thursday • Day 4</span>
+                <div class="day-badge">Day 4</div>
                 <h3>Shoulder & Trap Specialization</h3>
                 <p><strong>Kaise Karein:</strong> Seated Dumbbell Press, Heavy Lateral Raises superset with Shrugs.</p>
                 <p><strong>Body Changing Benefits:</strong> 3D boulder shoulders aur thick traps develop hote hain jo physique ko wide look dete hain.</p>
@@ -235,14 +291,18 @@
                     <div class="meta-item"><strong>Sets & Reps</strong><span>4 Sets × 12 Reps</span></div>
                     <div class="meta-item"><strong>Rest Time</strong><span>75 Seconds</span></div>
                 </div>
+                <div class="action-btns">
+                    <a href="advanced-view.html?day=4" class="view-day-btn">View Day</a>
+                    <button type="button" class="start-day-btn" onclick="startWorkout('Day 4 - Shoulder & Trap Specialization')">Start Workout</button>
+                </div>
             </div>
         </div>
 
-        <!-- Friday -->
+        <!-- Day 5 -->
         <div class="day-block">
             <div class="day-img" style="background-image: url('https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&q=80&w=800');"></div>
             <div class="day-content">
-                <span class="day-badge">Friday • Day 5</span>
+                <div class="day-badge">Day 5</div>
                 <h3>Hamstrings, Glutes & Arms</h3>
                 <p><strong>Kaise Karein:</strong> Romanian Deadlifts, Lying Leg Curls aur Barbell/Preacher Biceps Curls + Skull Crushers.</p>
                 <p><strong>Body Changing Benefits:</strong> Arm vascularity, peak growth aur balanced lower body symmetry milti hai.</p>
@@ -250,14 +310,18 @@
                     <div class="meta-item"><strong>Sets & Reps</strong><span>4 Sets × 10 Reps</span></div>
                     <div class="meta-item"><strong>Rest Time</strong><span>60 Seconds</span></div>
                 </div>
+                <div class="action-btns">
+                    <a href="advanced-view.html?day=5" class="view-day-btn">View Day</a>
+                    <button type="button" class="start-day-btn" onclick="startWorkout('Day 5 - Hamstrings, Glutes & Arms')">Start Workout</button>
+                </div>
             </div>
         </div>
 
-        <!-- Saturday -->
+        <!-- Day 6 -->
         <div class="day-block">
             <div class="day-img" style="background-image: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80&w=800');"></div>
             <div class="day-content">
-                <span class="day-badge">Saturday • Day 6</span>
+                <div class="day-badge">Day 6</div>
                 <h3>Pro Conditioning & Weak Point Training</h3>
                 <p><strong>Kaise Karein:</strong> Jin muscles mein growth kam lag rahi hai (jaise calves ya side delts) un par extra focus aur posing practice.</p>
                 <p><strong>Body Changing Benefits:</strong> Physique ki perfection aur symmetry improve hoti hai.</p>
@@ -265,8 +329,18 @@
                     <div class="meta-item"><strong>Duration</strong><span>45 Minutes</span></div>
                     <div class="meta-item"><strong>Focus</strong><span>Weak Points & Posing</span></div>
                 </div>
+                <div class="action-btns">
+                    <a href="advanced-view.html?day=6" class="view-day-btn">View Day</a>
+                    <button type="button" class="start-day-btn" onclick="startWorkout('Day 6 - Pro Conditioning & Weak Point Training')">Start Workout</button>
+                </div>
             </div>
         </div>
     </div>
+
+    <script>
+        function startWorkout(dayName) {
+            alert(dayName + " session shuru ho gaya hai! Heavy lifting aur form dono ka poora dhyan rakhein.");
+        }
+    </script>
 </body>
 </html>
