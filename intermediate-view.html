@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intermediate Workout Details - Maruti Muscle Memory GYM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            padding: 40px 5%;
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .back-btn {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        h1 {
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: #fff;
+            text-align: center;
+        }
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .exercise-detail-card {
+            background: #141414;
+            border: 1px solid #222;
+            border-left: 4px solid #d9381e;
+            border-radius: 8px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .ex-img-box {
+            width: 150px;
+            height: 150px;
+            border-radius: 6px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .ex-img-box:hover {
+            border-color: #d9381e;
+            transform: scale(1.03);
+        }
+        .ex-info {
+            flex: 1;
+        }
+        .ex-label {
+            color: #d9381e;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .ex-info h4 {
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+        .ex-info p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Image Click Modal Screen */
+        .image-modal-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.94);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            backdrop-filter: blur(6px);
+        }
+        .image-modal-screen.active {
+            display: flex;
+        }
+        .modal-card {
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-top: 4px solid #d9381e;
+            border-radius: 10px;
+            max-width: 680px;
+            width: 100%;
+            padding: 25px;
+            position: relative;
+            text-align: center;
+        }
+        .close-modal-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-modal-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        .modal-img-preview {
+            width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: #0a0a0a;
+            border: 1px solid #262626;
+            margin: 12px 0 18px 0;
+        }
+        .modal-label {
+            color: #d9381e;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .modal-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .modal-card p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 768px) {
+            .exercise-detail-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .ex-img-box {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-nav">
+        <a href="intermediate.html" class="back-btn">&larr; Back to Schedule</a>
+        <div id="pageBadge" style="font-size: 11px; color: #d9381e; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Detailed Guide</div>
+    </div>
+
+    <h1 id="pageTitle">Intermediate Workout Details</h1>
+
+    <!-- Dynamic Exercise Container -->
+    <div class="exercise-list" id="exerciseContainer"></div>
+
+    <!-- Image Click Screen Modal -->
+    <div class="image-modal-screen" id="imageModalScreen" onclick="closeImageScreen()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button type="button" class="close-modal-btn" onclick="closeImageScreen()">Close &times;</button>
+            <div class="modal-label" id="modalLabel"></div>
+            <h3 id="modalTitle"></h3>
+            <img id="modalImg" class="modal-img-preview" src="" alt="Exercise Preview">
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const day = urlParams.get('day') || '1';
+
+        const container = document.getElementById('exerciseContainer');
+        const titleEl = document.getElementById('pageTitle');
+        const badgeEl = document.getElementById('pageBadge');
+
+        const intermediateWorkoutData = {
+            '1': {
+                title: "Day 1: Chest + Tricep + Leg",
+                badge: "Intermediate Day 01 Guide",
+                exercises: [
+                    { label: "Chest 01", name: "Flat Bench Press", sets: "3 Sets x 15 Reps", img: "https://i.ibb.co/W4pDdDk6/Bench-Press.jpg?v=1666044002", desc: "Flat bench par let kar barbell ya dumbbells ko chest ke upar control ke sath push aur neeche laayein. Yeh middle chest ko strength aur thickness deti hai." },
+                    { label: "Chest 02", name: "Incline Dumbbell Press", sets: "3 Sets x 15 Reps", img: "https://i.ibb.co/Y45xTqFN/Whats-App-Image-2026-12-04-at-7-46-09-PM-1.jpg?fit=2560%2C1707&ssl=1", desc: "Bench ko 30-45 degree angle par set karke dumbbells ko upar press karein. Isse upper chest ka shape aur muscle symmetry develop hoti hai." },
+                    { label: "Tricep 03", name: "Tricep Cable Pushdown", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1532029837206-abbe2b7675e3?auto=format&fit=crop&q=80&w=800", desc: "Kohni ko sharir ke side mein fix rakh kar cable bar ya rope ko neeche push karein. Yeh triceps muscles ko tone aur strong banati hai." },
+                    { label: "Tricep 04", name: "Overhead Tricep Extension", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800", desc: "Dumbbell ko sir ke peeche le ja kar upar ki taraf extend karein jisse tricep ke long head par poora stretch aata hai." },
+                    { label: "Leg 05", name: "Barbell / Dumbbell Squats", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=800", desc: "Peeth seedhi rakh kar chair ki tarah neeche baithein aur thighs ki madad se upar uthein. Yeh lower body power aur stamina badhati hai." },
+                    { label: "Leg 06", name: "Standing Calf Raises", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=800", desc: "Panjon ke bal upar uthein, 1 second calves ko squeeze karein aur slow neeche aayein." }
+                ]
+            },
+            '2': {
+                title: "Day 2: Back + Bicep + Abs",
+                badge: "Intermediate Day 02 Guide",
+                exercises: [
+                    { label: "Back 01", name: "Lat Pulldown", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1603287681836-b174ce5074c2?auto=format&fit=crop&q=80&w=800", desc: "Wide grip se bar ko upper chest tak neeche khinchein aur back ki lats muscles ko squeeze karein." },
+                    { label: "Back 02", name: "Seated Cable Row", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1603287681836-b174ce5074c2?auto=format&fit=crop&q=80&w=800", desc: "Peeth seedhi rakh kar handle ko pet ki taraf khinchein aur shoulder blades ko aapas mein milayein." },
+                    { label: "Bicep 03", name: "Dumbbell Bicep Curl", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800", desc: "Kohni ko bina hilaye dumbbells ko upar curl karein taaki biceps peak aur arm size develop ho." },
+                    { label: "Bicep 04", name: "Hammer Curl", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800", desc: "Neutral grip mein dumbbells pakad kar upar uthayein. Isse biceps aur forearms dono ek sath strong hote hain." },
+                    { label: "Core 05", name: "Abs Crunches & Leg Raises", sets: "3 Sets x 15 Reps", img: "https://i.ibb.co/67R8FsHZ/Whats-App-Image-2026-12-04-at-7-46-07-PM-2.jpg", desc: "Core ko tight rakhte hue crunches aur leg raises perform karein taaki upper aur lower abs dono tone hon." }
+                ]
+            },
+            '3': {
+                title: "Day 3: Shoulder + Forearm",
+                badge: "Intermediate Day 03 Guide",
+                exercises: [
+                    { label: "Shoulder 01", name: "Dumbbell Shoulder Press", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1532029837206-abbe2b7675e3?auto=format&fit=crop&q=80&w=800", desc: "Bench par seedhe baith kar dumbbells ko kandho se upar press karein. Yeh overall shoulder mass aur strength badhati hai." },
+                    { label: "Shoulder 02", name: "Dumbbell Lateral Raises", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1532029837206-abbe2b7675e3?auto=format&fit=crop&q=80&w=800", desc: "Dono haatho ko side mein kandho ki unchai tak uthayein. Isse shoulders round aur broad dikhte hain." },
+                    { label: "Shoulder 03", name: "Front Dumbbell Raises", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1532029837206-abbe2b7675e3?auto=format&fit=crop&q=80&w=800", desc: "Dumbbells ko saamne ki taraf kandhe ke level tak uthayein taaki front deltoids achhi tarah train hon." },
+                    { label: "Forearm 04", name: "Dumbbell Wrist Curls", sets: "3 Sets x 15 Reps", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800", desc: "Bench par forearms tikakar sirf kalai (wrist) se weight upar-neeche move karein. Yeh grip aur lower arm strength badhati hai." }
+                ]
+            }
+        };
+
+        const currentData = intermediateWorkoutData[day] || intermediateWorkoutData['1'];
+        titleEl.innerText = currentData.title;
+        badgeEl.innerText = currentData.badge;
+
+        let htmlContent = '';
+        currentData.exercises.forEach((ex, idx) => {
+            htmlContent += `
+                <div class="exercise-detail-card">
+                    <div class="ex-img-box" style="background-image: url('${ex.img}');" onclick="openImageScreen(${idx})"></div>
+                    <div class="ex-info">
+                        <div class="ex-label">${ex.label}</div>
+                        <h4>${ex.name} (${ex.sets})</h4>
+                        <p>${ex.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = htmlContent;
+
+        function openImageScreen(index) {
+            const ex = currentData.exercises[index];
+            if (!ex) return;
+            document.getElementById('modalLabel').innerText = ex.label;
+            document.getElementById('modalTitle').innerText = `${ex.name} (${ex.sets})`;
+            document.getElementById('modalImg').src = ex.img;
+            document.getElementById('modalDesc').innerText = ex.desc;
+            document.getElementById('imageModalScreen').classList.add('active');
+        }
+
+        function closeImageScreen() {
+            document.getElementById('imageModalScreen').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
