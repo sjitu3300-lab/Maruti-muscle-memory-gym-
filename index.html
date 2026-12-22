@@ -196,6 +196,134 @@
         }
         .submit-reg-btn:hover { background-color: #b52d16; }
 
+        /* Welcome Entry Notification Overlay */
+        .welcome-entry-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.96);
+            backdrop-filter: blur(8px);
+            z-index: 5000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .welcome-entry-overlay.active {
+            display: flex;
+        }
+        .welcome-entry-card {
+            background: #141414;
+            border: 1px solid #262626;
+            border-top: 4px solid #d9381e;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 470px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+        }
+        .welcome-progress {
+            height: 4px;
+            background: #242424;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+        .welcome-progress > div {
+            width: 18%;
+            height: 100%;
+            background: #d9381e;
+        }
+        .welcome-brand {
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .welcome-brand span {
+            color: #d9381e;
+        }
+        .welcome-wave {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .welcome-entry-card h2 {
+            font-size: 21px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        .welcome-pill {
+            display: inline-block;
+            background: rgba(217, 56, 30, 0.16);
+            border: 1px solid #d9381e;
+            color: #ff6b52;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        .welcome-intro {
+            color: #dcdcdc;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        .welcome-points {
+            text-align: left;
+            background: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: 8px;
+            padding: 15px 16px;
+            margin-bottom: 22px;
+            font-size: 12px;
+            color: #bdbdbd;
+            line-height: 1.7;
+        }
+        .welcome-points div {
+            margin-bottom: 6px;
+        }
+        .welcome-points div:last-child {
+            margin-bottom: 0;
+        }
+        .welcome-start-btn {
+            width: 100%;
+            background: #d9381e;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 13px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: 0.25s;
+        }
+        .welcome-start-btn:hover {
+            background: #b52d16;
+        }
+        .welcome-signin-btn {
+            width: 100%;
+            background: transparent;
+            color: #ff6b52;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .welcome-signin-btn:hover {
+            border-color: #d9381e;
+        }
+
         .hero {
             height: 100vh;
             width: 100%;
@@ -1055,6 +1183,27 @@
 </head>
 <body>
 
+    <!-- Welcome Entry Notification Screen -->
+    <div class="welcome-entry-overlay" id="welcomeEntryOverlay">
+        <div class="welcome-entry-card">
+            <div class="welcome-progress"><div></div></div>
+            <div class="welcome-brand">Maruti <span>AI Coach</span></div>
+            <div class="welcome-wave">👋</div>
+            <h2>New Year, New You. Get stronger in 2027</h2>
+            <div class="welcome-pill">✦ AI Fitness Coach</div>
+            <p class="welcome-intro">
+                <strong>Hey 👋</strong> Main aapse kuch quick sawal poochunga. Aapka plan 1 minute mein ready ho jayega.
+            </p>
+            <div class="welcome-points">
+                <div>✦ Har jawab padh kar aapka plan personalize hota hai.</div>
+                <div>📈 Body aur goal ke hisab se next 12 weeks map hote hain.</div>
+                <div>📅 Aapke level, routine aur daily calories ke mutabik workout set hota hai.</div>
+            </div>
+            <button type="button" class="welcome-start-btn" onclick="openJoinAiFlow()">Let's Start</button>
+            <button type="button" class="welcome-signin-btn" onclick="signInFromWelcome()">Already have an account? Sign in</button>
+        </div>
+    </div>
+
     <!-- Header -->
     <header>
         <div class="logo">Maruti <span>Muscle Memory</span></div>
@@ -1565,6 +1714,29 @@
 
     <!-- JavaScript -->
     <script>
+        function openJoinAiFlow() {
+            sessionStorage.setItem('marutiWelcomeShown', '1');
+            window.location.href = 'join-ai.html';
+        }
+
+        function signInFromWelcome() {
+            sessionStorage.setItem('marutiWelcomeShown', '1');
+            const aiProfile = localStorage.getItem('marutiGymAiProfile');
+            if (aiProfile) {
+                try {
+                    const parsed = JSON.parse(aiProfile);
+                    window.location.href = parsed.page || 'beginner.html';
+                    return;
+                } catch (e) {}
+            }
+            const gymUser = localStorage.getItem('gymUser');
+            if (gymUser) {
+                window.location.href = 'profile.html';
+            } else {
+                window.location.href = 'join-ai.html?mode=signin';
+            }
+        }
+
         function openRegisterModal(e) {
             e.preventDefault();
             document.getElementById('regModal').style.display = 'flex';
@@ -1695,6 +1867,14 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const forceWelcome = params.get('welcome') === '1';
+            const alreadyShown = sessionStorage.getItem('marutiWelcomeShown') === '1';
+            if (forceWelcome || !alreadyShown) {
+                const welcomeOverlay = document.getElementById('welcomeEntryOverlay');
+                if (welcomeOverlay) welcomeOverlay.classList.add('active');
+            }
+
             const savedUser = localStorage.getItem('gymUser');
             if(savedUser) {
                 const user = JSON.parse(savedUser);
@@ -1747,3 +1927,5 @@
     </script>
 </body>
 </html>
+
+Testing ke liye aap `index.html?welcome=1` khol kar welcome entry screen dubara check kar sakte hain. Kya aap ab `join-ai.html` ke `?mode=signin` view ko bhi ek alag login/profile switcher card ke sath set karna chahenge?
