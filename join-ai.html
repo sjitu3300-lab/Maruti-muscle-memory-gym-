@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join AI Setup - Maruti Muscle Memory GYM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #1a1a1a;
+            z-index: 1100;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 14%;
+            background: #d9381e;
+            transition: width 0.3s ease;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 5%;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(217, 56, 30, 0.25);
+            position: sticky;
+            top: 4px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .icon-btn {
+            background: #141414;
+            border: 1px solid #2b2b2b;
+            color: #fff;
+            padding: 7px 13px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+        .icon-btn:hover {
+            border-color: #d9381e;
+            color: #d9381e;
+        }
+        .brand {
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .brand span {
+            color: #d9381e;
+        }
+        .step-tag {
+            font-size: 11px;
+            font-weight: 800;
+            color: #d9381e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .wizard-wrap {
+            max-width: 780px;
+            margin: 34px auto 0 auto;
+            padding: 0 5%;
+        }
+        .step-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .step-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .step-head {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .step-head h1 {
+            font-size: clamp(24px, 4vw, 34px);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .step-head p {
+            color: #9e9e9e;
+            font-size: 13px;
+        }
+        .ai-accent-banner {
+            background: #141414;
+            border: 1px solid #2b2b2b;
+            border-left: 4px solid #d9381e;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .ai-accent-banner strong {
+            color: #d9381e;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .ai-accent-banner span {
+            color: #d4d4d4;
+            font-size: 13px;
+        }
+        .option-card {
+            background: #141414;
+            border: 1px solid #242424;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: 0.25s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .option-card:hover, .option-card.selected {
+            border-color: #d9381e;
+            background: rgba(217, 56, 30, 0.12);
+        }
+        .option-card h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .option-card p {
+            color: #9a9a9a;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .muscle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .muscle-chip {
+            background: #141414;
+            border: 1px solid #262626;
+            border-radius: 8px;
+            padding: 14px 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        .muscle-chip.selected {
+            border-color: #d9381e;
+            background: rgba(217, 56, 30, 0.18);
+            color: #fff;
+        }
+        .toolbar-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .slider-box {
+            background: #141414;
+            border: 1px solid #242424;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+        }
+        .slider-box .freq-val {
+            font-size: 26px;
+            font-weight: 900;
+            color: #d9381e;
+            margin-bottom: 14px;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: #d9381e;
+            cursor: pointer;
+        }
+        .equip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .equip-item {
+            background: #141414;
+            border: 1px solid #252525;
+            border-radius: 8px;
+            padding: 13px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .equip-item.checked {
+            border-color: #d9381e;
+            background: rgba(217, 56, 30, 0.14);
+        }
+        .reminder-row {
+            background: #141414;
+            border: 1px solid #252525;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .reminder-row.active {
+            border-color: #d9381e;
+        }
+        .reminder-row input[type="time"] {
+            background: #0d0d0d;
+            color: #fff;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .stat-box, .customizer-box {
+            background: #141414;
+            border: 1px solid #242424;
+            border-left: 4px solid #d9381e;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+        .stat-box .num {
+            font-size: 24px;
+            font-weight: 900;
+            color: #fff;
+        }
+        .stat-box .lbl {
+            font-size: 11px;
+            color: #9a9a9a;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .field label {
+            display: block;
+            font-size: 11px;
+            color: #b5b5b5;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .field input, .field select {
+            width: 100%;
+            background: #0c0c0c;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .ex-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .ex-pill {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ex-pill button {
+            background: none;
+            border: none;
+            color: #d9381e;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.96);
+            border-top: 1px solid #242424;
+            padding: 14px 5%;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .primary-btn {
+            background: #d9381e;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 14px 28px;
+            width: 100%;
+            max-width: 740px;
+            font-size: 13px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .primary-btn:hover {
+            background: #b52d16;
+        }
+        @media (max-width: 700px) {
+            .equip-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <header>
+        <div class="nav-left">
+            <button type="button" class="icon-btn" id="prevBtn" onclick="prevStep()">&larr;</button>
+            <div class="brand">Maruti <span>AI Coach</span></div>
+        </div>
+        <div class="step-tag" id="stepIndicator">Step 1 of 7</div>
+    </header>
+
+    <div class="wizard-wrap">
+        <div class="ai-accent-banner">
+            <div>
+                <strong>AI Accent Coach</strong>
+                <span id="aiCoachText">Apna goal select karein — main aapke equipment, routine aur daily calorie ke hisab se plan set karunga.</span>
+            </div>
+            <button type="button" class="icon-btn" onclick="syncAiPlan()">AI Auto-Tune</button>
+        </div>
+
+        <!-- Step 1: Goal -->
+        <section class="step-panel active" data-step="1">
+            <div class="step-head">
+                <h1>What is your main goal?</h1>
+                <p>Aapka primary target select karein taaki sets, reps aur calorie split set ho sake.</p>
+            </div>
+            <div class="option-card selected" data-goal="Build muscle" onclick="selectGoal(this)">
+                <div>
+                    <h3>Build muscle</h3>
+                    <p>Controlled hypertrophy, progressive overload aur balanced muscle growth.</p>
+                </div>
+                <strong>&#10003;</strong>
+            </div>
+            <div class="option-card" data-goal="Keep Fit" onclick="selectGoal(this)">
+                <div>
+                    <h3>Keep Fit</h3>
+                    <p>Consistent strength, mobility aur lean conditioning ke liye routine.</p>
+                </div>
+                <strong></strong>
+            </div>
+            <div class="option-card" data-goal="Lose weight" onclick="selectGoal(this)">
+                <div>
+                    <h3>Lose weight</h3>
+                    <p>Higher reps, shorter rest, cardio conditioning aur calorie deficit.</p>
+                </div>
+                <strong></strong>
+            </div>
+        </section>
+
+        <!-- Step 2: Focus Body Parts -->
+        <section class="step-panel" data-step="2">
+            <div class="step-head">
+                <h1>Which body parts do you want to focus on?</h1>
+                <p>Tap karke muscles chunein ya Select All ka use karein.</p>
+            </div>
+            <div class="toolbar-row">
+                <button type="button" class="icon-btn" onclick="toggleAllMuscles()">Select All</button>
+            </div>
+            <div class="muscle-grid" id="muscleGrid"></div>
+        </section>
+
+        <!-- Step 3: Experience Level -->
+        <section class="step-panel" data-step="3">
+            <div class="step-head">
+                <h1>How experienced are you with fitness?</h1>
+                <p>Isse aapka plan Beginner, Intermediate, ya Advanced level se link hoga.</p>
+            </div>
+            <div class="option-card" data-exp="Complete beginner" data-page="beginner.html" onclick="selectExp(this)">
+                <div>
+                    <h3>Complete beginner</h3>
+                    <p>Form, basic cardio aur foundational machines se shuruat.</p>
+                </div>
+                <strong></strong>
+            </div>
+            <div class="option-card selected" data-exp="Beginner" data-page="beginner.html" onclick="selectExp(this)">
+                <div>
+                    <h3>Beginner</h3>
+                    <p>Thoda experience hai; structured split aur habit build karni hai.</p>
+                </div>
+                <strong>&#10003;</strong>
+            </div>
+            <div class="option-card" data-exp="Intermediate" data-page="intermediate.html" onclick="selectExp(this)">
+                <div>
+                    <h3>Intermediate</h3>
+                    <p>3 × 15 compound + isolation split aur steady progression.</p>
+                </div>
+                <strong></strong>
+            </div>
+            <div class="option-card" data-exp="Advanced" data-page="advanced.html" onclick="selectExp(this)">
+                <div>
+                    <h3>Advanced</h3>
+                    <p>Heavy hypertrophy, drop sets aur weak-point specialization.</p>
+                </div>
+                <strong></strong>
+            </div>
+        </section>
+
+        <!-- Step 4: Frequency -->
+        <section class="step-panel" data-step="4">
+            <div class="step-head">
+                <h1>How often do you want to work out?</h1>
+                <p>Recovery aur weekly consistency ke hisab se days set karein.</p>
+            </div>
+            <div class="slider-box">
+                <div class="freq-val" id="freqLabel">3 times per week</div>
+                <input type="range" id="freqSlider" min="1" max="7" value="3" oninput="updateFreq(this.value)">
+                <p style="color:#9e9e9e; font-size:12px; margin-top:14px;" id="recoveryNote">48 hours of recovery between sessions. Muscle growth ke liye ideal.</p>
+            </div>
+        </section>
+
+        <!-- Step 5: Equipment -->
+        <section class="step-panel" data-step="5">
+            <div class="step-head">
+                <h1>What equipment do you have?</h1>
+                <p>Preset chunein ya Custom mein apne gym/home equipment tick karein.</p>
+            </div>
+            <div class="option-card" data-preset="Dumbbells" onclick="applyPreset('Dumbbells', this)">
+                <div><h3>Dumbbells</h3><p>Dumbbells aur bodyweight exercises.</p></div>
+                <strong></strong>
+            </div>
+            <div class="option-card" data-preset="Garage Gym" onclick="applyPreset('Garage Gym', this)">
+                <div><h3>Garage Gym</h3><p>Barbell, dumbbells, bench aur bodyweight.</p></div>
+                <strong></strong>
+            </div>
+            <div class="option-card" data-preset="Full Gym" onclick="applyPreset('Full Gym', this)">
+                <div><h3>Full Gym</h3><p>Machines, cables, barbells aur dumbbells.</p></div>
+                <strong></strong>
+            </div>
+            <div class="option-card selected" data-preset="Custom" onclick="applyPreset('Custom', this)">
+                <div><h3>Custom</h3><p>Neeche se apne exact equipment select karein.</p></div>
+                <strong>&#10003;</strong>
+            </div>
+            <div class="equip-grid" id="equipGrid"></div>
+        </section>
+
+        <!-- Step 6: Smart Reminders -->
+        <section class="step-panel" data-step="6">
+            <div class="step-head">
+                <h1>Turn on your smart reminders</h1>
+                <p>Apne daily workout days aur time slots edit karein.</p>
+            </div>
+            <div id="reminderList"></div>
+        </section>
+
+        <!-- Step 7: AI Summary + Exercise, Routine & Calorie Customizer -->
+        <section class="step-panel" data-step="7">
+            <div class="step-head">
+                <h1>Analysis Complete — Your AI Plan</h1>
+                <p>Yahan aap apni daily calorie, routine timing aur exercises customize karke save kar sakte hain.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="num" id="bmiVal">21.5</div>
+                    <div class="lbl">BMI Status</div>
+                </div>
+                <div class="stat-box">
+                    <div class="num" id="kcalVal">2,010</div>
+                    <div class="lbl">Daily kcal Target</div>
+                </div>
+                <div class="stat-box">
+                    <div class="num" id="levelVal">Beginner</div>
+                    <div class="lbl">Assigned Level</div>
+                </div>
+            </div>
+
+            <div class="customizer-box">
+                <h3 style="font-size:15px; text-transform:uppercase; margin-bottom:10px;">1. Daily Calorie & Body Calculator</h3>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="weightInput" value="65" oninput="recalcCalories()">
+                    </div>
+                    <div class="field">
+                        <label>Height (cm)</label>
+                        <input type="number" id="heightInput" value="174" oninput="recalcCalories()">
+                    </div>
+                    <div class="field">
+                        <label>Daily Calorie (kcal)</label>
+                        <input type="number" id="calorieInput" value="2010">
+                    </div>
+                </div>
+            </div>
+
+            <div class="customizer-box">
+                <h3 style="font-size:15px; text-transform:uppercase; margin-bottom:10px;">2. Daily Routine Setup</h3>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Workout Time</label>
+                        <input type="time" id="routineTime" value="18:00">
+                    </div>
+                    <div class="field">
+                        <label>Pre/Post Meal Focus</label>
+                        <select id="mealFocus">
+                            <option value="High Protein + Complex Carbs">High Protein + Complex Carbs</option>
+                            <option value="Calorie Deficit + Lean Protein">Calorie Deficit + Lean Protein</option>
+                            <option value="Surplus + Strength Diet">Surplus + Strength Diet</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Sleep Target</label>
+                        <select id="sleepTarget">
+                            <option value="7.5 - 8 Hours">7.5 - 8 Hours</option>
+                            <option value="8 - 9 Hours">8 - 9 Hours</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customizer-box">
+                <h3 style="font-size:15px; text-transform:uppercase; margin-bottom:10px;">3. My Custom Exercises</h3>
+                <div class="form-grid">
+                    <div class="field" style="grid-column: span 2;">
+                        <label>Add Exercise (e.g. Incline Press 3x15)</label>
+                        <input type="text" id="newExerciseInput" placeholder="Exercise name + sets/reps">
+                    </div>
+                    <div class="field" style="display:flex; align-items:flex-end;">
+                        <button type="button" class="icon-btn" style="width:100%; padding:10px;" onclick="addExercise()">+ Add</button>
+                    </div>
+                </div>
+                <div class="ex-chips" id="exerciseChips"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="bottom-bar">
+        <button type="button" class="primary-btn" id="nextBtn" onclick="nextStep()">Continue</button>
+    </div>
+
+    <script>
+        const TOTAL_STEPS = 7;
+        let currentStep = 1;
+
+        const muscles = [
+            "Chest", "Triceps", "Lats", "Biceps", "Shoulder", "Abs",
+            "Forearms", "Traps", "Glutes", "Quads", "Hamstring", "Calves"
+        ];
+
+        const equipmentList = [
+            "Body Weight", "Dumbbell", "Cable Machine", "Barbell",
+            "Band", "Bench", "Kettlebell", "TRX Suspension",
+            "Pull-up or dip bar", "Smith Machine", "Foam Roller", "Stability Ball",
+            "Resistance Band", "EZ Barbell", "Landmine", "Medicine Ball",
+            "Trap Bar", "Sled Machine"
+        ];
+
+        const days = [
+            { name: "Sunday", icon: "🏆", time: "18:00", on: false },
+            { name: "Monday", icon: "🌅", time: "18:00", on: true },
+            { name: "Tuesday", icon: "🔥", time: "18:00", on: false },
+            { name: "Wednesday", icon: "🚀", time: "18:00", on: true },
+            { name: "Thursday", icon: "💥", time: "18:00", on: false },
+            { name: "Friday", icon: "⚡", time: "18:00", on: true }
+        ];
+
+        const state = {
+            goal: "Build muscle",
+            muscles: ["Chest", "Triceps", "Biceps"],
+            exp: "Beginner",
+            page: "beginner.html",
+            freq: 3,
+            preset: "Custom",
+            equipment: ["Body Weight"],
+            reminders: days,
+            exercises: ["Jumping Jacks 3x1m", "Bench Press 3x15", "Crunches 3x15"]
+        };
+
+        function initLists() {
+            const mGrid = document.getElementById("muscleGrid");
+            mGrid.innerHTML = muscles.map(m => {
+                const active = state.muscles.includes(m) ? "selected" : "";
+                return `<div class="muscle-chip ${active}" onclick="toggleMuscle('${m}', this)">${m}</div>`;
+            }).join("");
+
+            const eGrid = document.getElementById("equipGrid");
+            eGrid.innerHTML = equipmentList.map(eq => {
+                const active = state.equipment.includes(eq) ? "checked" : "";
+                return `<div class="equip-item ${active}" onclick="toggleEquip('${eq}', this)"><span>${eq}</span><span>${active ? "&#10003;" : ""}</span></div>`;
+            }).join("");
+
+            renderReminders();
+            renderExercises();
+            recalcCalories();
+        }
+
+        function renderReminders() {
+            const list = document.getElementById("reminderList");
+            list.innerHTML = state.reminders.map((r, i) => `
+                <div class="reminder-row ${r.on ? "active" : ""}">
+                    <div style="font-weight:800; font-size:14px;">${r.icon} ${r.name}</div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <input type="time" value="${r.time}" onchange="state.reminders[${i}].time = this.value">
+                        <input type="checkbox" ${r.on ? "checked" : ""} onchange="toggleReminder(${i}, this.checked)">
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleReminder(i, checked) {
+            state.reminders[i].on = checked;
+            renderReminders();
+        }
+
+        function selectGoal(el) {
+            document.querySelectorAll('[data-goal]').forEach(c => {
+                c.classList.remove("selected");
+                c.querySelector("strong").innerHTML = "";
+            });
+            el.classList.add("selected");
+            el.querySelector("strong").innerHTML = "&#10003;";
+            state.goal = el.dataset.goal;
+            recalcCalories();
+            syncAiPlan();
+        }
+
+        function toggleMuscle(name, el) {
+            if (state.muscles.includes(name)) {
+                state.muscles = state.muscles.filter(x => x !== name);
+                el.classList.remove("selected");
+            } else {
+                state.muscles.push(name);
+                el.classList.add("selected");
+            }
+        }
+
+        function toggleAllMuscles() {
+            if (state.muscles.length === muscles.length) {
+                state.muscles = [];
+            } else {
+                state.muscles = [...muscles];
+            }
+            initLists();
+        }
+
+        function selectExp(el) {
+            document.querySelectorAll('[data-exp]').forEach(c => {
+                c.classList.remove("selected");
+                c.querySelector("strong").innerHTML = "";
+            });
+            el.classList.add("selected");
+            el.querySelector("strong").innerHTML = "&#10003;";
+            state.exp = el.dataset.exp;
+            state.page = el.dataset.page;
+            document.getElementById("levelVal").innerText = state.exp;
+        }
+
+        function updateFreq(val) {
+            state.freq = Number(val);
+            document.getElementById("freqLabel").innerText = `${state.freq} times per week`;
+            document.getElementById("recoveryNote").innerText = state.freq <= 3
+                ? "48 hours of recovery between sessions. Muscle growth ke liye ideal."
+                : "High frequency split — sleep aur nutrition par extra focus rakhein.";
+        }
+
+        function applyPreset(preset, el) {
+            document.querySelectorAll('[data-preset]').forEach(c => {
+                c.classList.remove("selected");
+                c.querySelector("strong").innerHTML = "";
+            });
+            el.classList.add("selected");
+            el.querySelector("strong").innerHTML = "&#10003;";
+            state.preset = preset;
+
+            if (preset === "Dumbbells") state.equipment = ["Body Weight", "Dumbbell"];
+            if (preset === "Garage Gym") state.equipment = ["Body Weight", "Dumbbell", "Barbell", "Bench"];
+            if (preset === "Full Gym") state.equipment = [...equipmentList];
+            initLists();
+        }
+
+        function toggleEquip(eq, el) {
+            state.preset = "Custom";
+            if (state.equipment.includes(eq)) {
+                state.equipment = state.equipment.filter(x => x !== eq);
+                el.classList.remove("checked");
+                el.lastElementChild.innerHTML = "";
+            } else {
+                state.equipment.push(eq);
+                el.classList.add("checked");
+                el.lastElementChild.innerHTML = "&#10003;";
+            }
+        }
+
+        function recalcCalories() {
+            const w = Number(document.getElementById("weightInput").value) || 65;
+            const h = (Number(document.getElementById("heightInput").value) || 174) / 100;
+            const bmi = (w / (h * h)).toFixed(1);
+            let base = Math.round(w * 28);
+            if (state.goal === "Lose weight") base -= 350;
+            if (state.goal === "Build muscle") base += 250;
+
+            document.getElementById("bmiVal").innerText = bmi;
+            document.getElementById("kcalVal").innerText = base.toLocaleString();
+            document.getElementById("calorieInput").value = base;
+        }
+
+        function addExercise() {
+            const input = document.getElementById("newExerciseInput");
+            const val = input.value.trim();
+            if (!val) return;
+            state.exercises.push(val);
+            input.value = "";
+            renderExercises();
+        }
+
+        function removeExercise(idx) {
+            state.exercises.splice(idx, 1);
+            renderExercises();
+        }
+
+        function renderExercises() {
+            const box = document.getElementById("exerciseChips");
+            box.innerHTML = state.exercises.map((ex, i) => `
+                <span class="ex-pill">${ex}<button type="button" onclick="removeExercise(${i})">&times;</button></span>
+            `).join("");
+        }
+
+        function syncAiPlan() {
+            const picks = state.muscles.slice(0, 3).join(", ") || "Full Body";
+            const kcal = document.getElementById("calorieInput").value || 2010;
+            document.getElementById("aiCoachText").innerText =
+                `${state.goal} • ${state.freq}x/wk • Focus: ${picks} • Target: ${kcal} kcal/day.`;
+        }
+
+        function updateStepUI() {
+            document.querySelectorAll(".step-panel").forEach(p => {
+                p.classList.toggle("active", Number(p.dataset.step) === currentStep);
+            });
+            document.getElementById("stepIndicator").innerText = `Step ${currentStep} of ${TOTAL_STEPS}`;
+            document.getElementById("progressFill").style.width = `${(currentStep / TOTAL_STEPS) * 100}%`;
+            document.getElementById("nextBtn").innerText = currentStep === TOTAL_STEPS
+                ? `Save Plan & Open ${state.exp}`
+                : "Continue";
+            syncAiPlan();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function nextStep() {
+            if (currentStep < TOTAL_STEPS) {
+                currentStep += 1;
+                updateStepUI();
+                return;
+            }
+            const finalProfile = {
+                ...state,
+                calorieTarget: Number(document.getElementById("calorieInput").value) || 2010,
+                routineTime: document.getElementById("routineTime").value,
+                mealFocus: document.getElementById("mealFocus").value,
+                sleepTarget: document.getElementById("sleepTarget").value
+            };
+            localStorage.setItem("marutiGymAiProfile", JSON.stringify(finalProfile));
+            window.location.href = state.page;
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep -= 1;
+                updateStepUI();
+            } else {
+                window.location.href = "index.html";
+            }
+        }
+
+        initLists();
+        updateStepUI();
+    </script>
+</body>
+</html>
